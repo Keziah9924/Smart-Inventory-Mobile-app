@@ -1,5 +1,7 @@
-import 'screens/products_screen.dart' as products;
 import 'package:flutter/material.dart';
+import 'screens/products_screen.dart' as products;
+import 'screens/splash_screen.dart' as splash;
+import 'screens/staff_login_screen.dart' as login;
 
 void main() {
   runApp(const SmartInventoryApp());
@@ -12,19 +14,23 @@ const lightBlue = Color(0xFFEAF0F7);
 class SmartInventoryApp extends StatelessWidget {
   const SmartInventoryApp({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Smart Inventory',
-      theme: ThemeData(
-        scaffoldBackgroundColor: background,
-        colorScheme: ColorScheme.fromSeed(seedColor: navy),
-        useMaterial3: true,
-      ),
-      home: const products.ProductsScreen(),
-    );
-  }
+ @override
+Widget build(BuildContext context) {
+  return MaterialApp(
+    title: 'Smart Inventory',
+    debugShowCheckedModeBanner: false,
+
+    // Keep your existing theme: setting here.
+
+    home: const splash.SplashScreen(),
+
+    routes: {
+      '/login': (context) => const login.StaffLoginScreen(),
+      '/dashboard': (context) => const DashboardScreen(),
+      '/provisions': (context) => const products.ProductsScreen(),
+    },
+  );
+}
 }
 
 class DashboardScreen extends StatelessWidget {
@@ -34,26 +40,33 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: navy,
-        foregroundColor: Colors.white,
-        title: const Text(
-          'Smart Inventory',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.notifications_outlined),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(right: 16),
-            child: CircleAvatar(
-              backgroundColor: Colors.white,
-              child: Icon(Icons.person, color: navy),
-            ),
-          ),
-        ],
+  backgroundColor: navy,
+  foregroundColor: Colors.white,
+  title: const Text(
+    'Smart Inventory',
+    style: TextStyle(fontWeight: FontWeight.bold),
+  ),
+  actions: [
+    IconButton(
+      tooltip: 'View Provisions',
+      icon: const Icon(Icons.inventory_2_outlined),
+      onPressed: () {
+        Navigator.pushNamed(context, '/provisions');
+      },
+    ),
+    IconButton(
+      onPressed: () {},
+      icon: const Icon(Icons.notifications_outlined),
+    ),
+    const Padding(
+      padding: EdgeInsets.only(right: 16),
+      child: CircleAvatar(
+        backgroundColor: Colors.white,
+        child: Icon(Icons.person, color: navy),
       ),
+    ),
+  ],
+),
 
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(18),
